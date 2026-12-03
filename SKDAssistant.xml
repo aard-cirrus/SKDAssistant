@@ -954,7 +954,7 @@
     local _skdaINFO = "OFF"
     local _Channel = "gtell"
     local _CommTab = "1"
-    _sigilCheck = "ON"
+    _sigilCheck = "OFF"
     local _spellup = "OFF"
     local _SigilBag = "No ID set"
     local _LilacWeapon = "lilacweapon"
@@ -2684,7 +2684,7 @@ rm                        Alias to manually report good moonlight location
             _ShieldSKD = GetVariable("Save_ShieldSKD") or "No ID set"
             _HoldSKD = GetVariable("Save_HoldSKD") or "No ID set" 
 			_skdaINFO = GetVariable("Save_skdaINFO") or "OFF"
-            _sigilCheck = GetVariable("Save_sigilCheck") or "ON"
+            _sigilCheck = GetVariable("Save_sigilCheck") or "OFF"
             _spellup = GetVariable("Save_spellup") or "OFF"
             _SigilBag = GetVariable("Save_SigilBag") or "No ID set"
         end
