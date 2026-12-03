@@ -1000,8 +1000,8 @@ skda sigilbag x           Set the ID of the bag the sigil is put in
 skda update check         Check if there is a new version available
 skda update install       Install new version from Github
 skda settings             Show the configured settings
-skda settings save <name> Save current settings as a preset
-skda settings load <name> Load a saved preset
+skda settings save <name> Save weapon/gear settings as a preset
+skda settings load <name> Load a saved weapon/gear preset
 skda settings list        List all saved presets
 skda settings show <name> Show a preset without loading it
 skda reload				  Reload the plugin
@@ -1162,8 +1162,6 @@ rm                        Alias to manually report good moonlight location
 
         local function currentSettings()
             return {
-                Channel      = _Channel,
-                CommTab      = _CommTab,
                 LilacWeapon  = _LilacWeapon,
                 LilacDual    = _LilacDual,
                 LilacATK     = _LilacATK,
@@ -1176,23 +1174,12 @@ rm                        Alias to manually report good moonlight location
                 WeaponBag    = _WeaponBag,
                 ShieldSKD    = _ShieldSKD,
                 HoldSKD      = _HoldSKD,
-                skdaINFO     = _skdaINFO,
-                sigilCheck   = _sigilCheck,
-                spellup      = _spellup,
-                SigilBag     = _SigilBag,
             }
         end
 
         local function printPresetSettings(p, name)
             cnote("")
             cnote("@C+@W-----------[@CPreset: @Y" .. name .. "@C]@W-----------@C+@w")
-            ColourNote("white", "", "", "white", "", "")
-            ColourNote("lightcyan", "", "Channel      : ", "cyan",    "", p.Channel      or "?")
-            ColourNote("lightcyan", "", "Comm Log tab : ", "cyan",    "", p.CommTab      or "?")
-            ColourNote("lightcyan", "", "Info         : ", "white",   "", p.skdaINFO     or "?")
-            ColourNote("lightcyan", "", "Sigil check  : ", "white",   "", p.sigilCheck   or "?")
-            ColourNote("lightcyan", "", "Auto spellup : ", "white",   "", p.spellup      or "?")
-            ColourNote("lightcyan", "", "Sigil bag    : ", "hotpink", "", p.SigilBag     or "?")
             ColourNote("white", "", "", "white", "", "")
             ColourNote("lightcyan", "", "Lilac weapon : ", "magenta", "", p.LilacWeapon  or "?")
             ColourNote("lightcyan", "", "Lilac dual   : ", "magenta", "", p.LilacDual    or "?")
@@ -1236,8 +1223,6 @@ rm                        Alias to manually report good moonlight location
                 cnote("@RNo preset named '@Y" .. presetName .. "@R'.@w")
                 return
             end
-            _Channel        = p.Channel        or _Channel
-            _CommTab        = p.CommTab        or _CommTab
             _LilacWeapon    = p.LilacWeapon    or _LilacWeapon
             _LilacDual      = p.LilacDual      or _LilacDual
             _LilacATK       = p.LilacATK       or _LilacATK
@@ -1250,10 +1235,6 @@ rm                        Alias to manually report good moonlight location
             _WeaponBag      = p.WeaponBag      or _WeaponBag
             _ShieldSKD      = p.ShieldSKD      or _ShieldSKD
             _HoldSKD        = p.HoldSKD        or _HoldSKD
-            _skdaINFO       = p.skdaINFO       or _skdaINFO
-            _sigilCheck     = p.sigilCheck     or _sigilCheck
-            _spellup        = p.spellup        or _spellup
-            _SigilBag       = p.SigilBag       or _SigilBag
             cnote("@WPreset @Y" .. presetName .. "@W loaded.@w")
         end
 
